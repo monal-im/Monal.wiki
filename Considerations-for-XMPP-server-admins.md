@@ -63,7 +63,7 @@ These are settings you should consider for all servers.
 
 ## Other things to consider
 - Use **valid** and **signed certs**!
-- **Make sure that your server can talk Bidirectional to Monal's pushservers (s2s)!**
+- **Make sure that your server can talk Bidirectional to Monal's pushservers (s2s): eu.prod.push.monal-im.org**
 - Make sure you have a module for **XEP-0198**, **XEP-0357** and **XEP-0313** activated and configured correctly, on prosody these modules are named **mod_smacks**, **mod_cloud_notify** and **mod_mam**.
 - You can check if those modules are activated and usable by Monal by opening your account settings in Monal (Settings --> tap onto your account) and tapping onto the (i) icon in the server column.
   It should show all of these XEPs as supported.
