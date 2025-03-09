@@ -33,6 +33,17 @@ That means more traffic and more CPU consumption. So Monal uses the full 30 seco
 
 *Unfortunately using the full 30 seconds makes Monal look very bad in Apple's battery consumption display while in reality it isn't.*
 
+## Battery consumption measured by other tools
+Apple's own telemetry, which is accessible via XCode, apparently measures the actual battery consumption much better. 
+
+Here are two screenshots made 2025-03-09, showing foreground and background battery consumption.
+These show exactly what I claimed above: Monal uses almost no battery, even when in foreground.
+
+_Note:_ The background consumption should of course not be higher than the foreground consumption, as we do exactly the same networking stuff etc. in both modes (but we do not render the user interface in background mode).
+
+![battery_background](https://github.com/user-attachments/assets/d96cf7de-2a17-45ab-a56a-cee32a643315)
+![battery_foreground](https://github.com/user-attachments/assets/e38e7912-aa0f-4c1b-99fb-135b38da4c48)
+
 ### Help wanted
 My claims can be tested by checking and comparing the actual battery consumption (the change in total battery percentage) when using the phone with and without Monal. Ideally as an average over, say, 7 days with and 7 days without Monal.
 If anyone is willing to try this, let me know, I'd be curious to see what battery consumption Monal really has (and maybe we can even improve things further)!
