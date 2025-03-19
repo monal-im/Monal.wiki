@@ -33,7 +33,7 @@
 **Required modules:**
 * mod_smacks
 * mod_mam
-* mod_csi_battery_saver or mod_csi_simple
+* mod_csi_battery_saver (or mod_csi_simple, which performs slightly worse)
 * mod_cloud_notify
 
 ## Openfire
