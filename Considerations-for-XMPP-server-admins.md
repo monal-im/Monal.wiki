@@ -4,9 +4,9 @@
 <ul>
 <li><b>Ejabberd:</b> You'll need at least version 23.10 (you'll experience push and omemo problems and other bugs for older versions).</li>
 <li><b>Prosody:</b> You'll need at least version 0.12 and your community modules must be newer than August 2022.</li>
+<li><b><u>Other server software:</u></b> <u>We don't support these, please use one listed above!</u></li>
 <li><b>Metronome:</b> This software is abandoned or seriously understaffed. Many thing (like omemo) won't work. <u>Avoid when possible!</u></li>
 <li><b>Yunohost:</b> This uses Metronome by default. Use either prosody or avoid Yunohost at all</li>
-<li><b><u>Other server software:</u></b> <u>We don't support these, please use one listed above!</u></li>
 </ul>
 <b><u>Use backports for Debian to get recent enough versions and bugfixes!</u></b>
 
