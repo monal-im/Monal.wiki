@@ -22,13 +22,16 @@
 * mod_muc_occupantid
 
 ## Prosody
-**Suggested modules for more secure authentication (SASL2), only available for prosody trunk or the upcoming v0.13:**  
+**Suggested modules for more secure authentication (SASL2), only available for prosody v0.13 and newer:**  
 [Prosody blog-article about these modules](https://blog.prosody.im/fast-auth/)
 * [mod_sasl_ssdp](https://modules.prosody.im/mod_sasl_ssdp.html)
 * [mod_sasl2](https://modules.prosody.im/mod_sasl2)
 * [mod_sasl2_bind2](https://modules.prosody.im/mod_sasl2_bind2)
 * [mod_sasl2_sm](https://modules.prosody.im/mod_sasl2_sm)
 * [mod_sasl2_fast](https://modules.prosody.im/mod_sasl2_fast)
+
+**Suggested module for pushes in private groupchats if a Monal user isn't currently joined (after server restart etc.)**:
+* [mod_muc_notifications](https://modules.prosody.im/mod_muc_notifications.html)
 
 **Required modules:**
 * mod_smacks
