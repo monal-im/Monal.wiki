@@ -11,7 +11,7 @@
 <b><u>Use backports for Debian to get recent enough versions and bugfixes!</u></b>
 
 ## eJabberd
-**Suggested server version for more secure authentication (SALS2): 24.02**
+**Suggested server version for more secure authentication (SASL2): 24.02**
 
 **Required modules:**
 * mod_client_state
