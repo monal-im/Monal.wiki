@@ -38,6 +38,7 @@
 * mod_mam
 * mod_csi_battery_saver (or mod_csi_simple, which performs slightly worse)
 * mod_cloud_notify
+* mod_bookmarks
 
 ## Openfire
 **Suggested server version for more secure authentication (SALS2): not supported yet**
