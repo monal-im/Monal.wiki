@@ -112,27 +112,8 @@ var varName = [...]
 let varName = [...]
 ```
 
-## Global Constants (always defined within ObjC and imported into Swift by SwiftHelpers.swift)
-Please define the values in `MLConstants.h` and share them with Swift by updating the `MLDefinedIdentifier` `enum` in `HelperTools.h` and modifying the `getObjcDefinedValue:` in `HelperTools.m`
-```objc
-typedef NS_ENUM(NSUInteger, MLDefinedIdentifier) {
-[...]
-    MLDefinedIdentifier_kAppGroup,
-[...]
-};
-```
-```objc
-+(id) getObjcDefinedValue:(MLDefinedIdentifier) identifier
-{
-[...]
-        case MLDefinedIdentifier_kAppGroup: return kAppGroup; break;
-[...]
-}
-```
-Then import them into Swift-land inside `SwiftHelpers.swift`
-```swift
-let kAppGroup = HelperTools.getObjcDefinedValue(.kAppGroup)
-```
+## Global Constants (always defined within ObjC and automatically imported into Swift)
+Please define the values in `MLConstants.h`, the will be automatically available in Swift, too.
 
 ## Array/Dictionary literals
 ```swift
