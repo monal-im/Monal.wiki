@@ -104,7 +104,7 @@ If you want to select XML nodes on the basis of their XML attributes, you can li
 To select XML nodes on the basis of their XML attributes, but using a regular expression, you'll have to use `attributeName~regex` pairs inside `< >`. No format string specifiers will be replaced inside your regular expression following the `~` and an empty right hand side is not allowed. You'll also have to use `^` and `$` to match begin and end of the attribute value yourself, e.g. `<attributeName~.>` will match all attribute values having **at least** one character, while `<attributeName~^.$>` will match all attribute values having **exactly** one character. Negating matches is allowed, too: `<attributeName!~^.$>` will match all attribute values having a value **not** consisting of exactly one character. As with verbatim matches, a negated regex also matches if the attribute is not present at all.  
 **_Note:_** You can use `<attributeName~.*>` to match for mere attribute presence and `<attributeName!~.*>` for mere absence.
 
-**Example 2 (also using `<notPresentHere!~.*>` to force the absence of the `notPresentHere` attribute):**
+**Example 2 (also using `<notPresentHere!~.*>` to filter for the absence of the `notPresentHere` attribute):**
 ```xml
 <stream:error>
     <not-well-formed xmlns='urn:ietf:params:xml:ns:xmpp-streams'/>
