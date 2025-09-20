@@ -97,11 +97,11 @@ MLAssert([messageId isEqualToString:@"some_id", @"The extracted message id shoul
 - **Not element name:**  
 If you want to select all XML nodes **not** having a specified name, you'll have to prefix the element name with `!`. This will negate the selection, e.g. `!text` will select all XML nodes **not** named `text`, see _example 2_.
 - **Element attribute equals value**:  
-If you want to select XML nodes on the basis of their XML attributes, you can list those attributes as `attributeName=value` pairs each inside `< >`, see _example 3_. You can use format string specifiers in the value part of those pairs to replace those with the variadic arguments of `find:`. The order of variadic arguments has to resemble _all_ format specifiers of the complete query string given to `find:` Note: the value part of those pairs can not be omitted, use regular expression matching to select for mere XML attribute presence (e.g. `<attributeName~^.*$>`).
+If you want to select XML nodes on the basis of their XML attributes, you can list those attributes as `attributeName=value` pairs each inside `< >`, see _example 3_. You can use format string specifiers in the value part of those pairs to replace those with the variadic arguments of `find:`. The order of variadic arguments has to resemble _all_ format specifiers of the complete query string given to `find:` Note: the value part of those pairs can not be omitted, use regular expression matching (see below) to select for mere XML attribute *presence* (e.g. `<attributeName~^.*$>`). If instead you want to select for mere XML attribute *absence*, you'll have to use the `<attributeName!>` syntax. This is the only case where a missing value part is allowed.
 - **Element attribute matches regular expression**:  
 To select XML nodes on the basis of their XML attributes, but using a regular expression, you'll have to use `attributeName~regex` pairs inside `< >`. No format string specifiers will be replaced inside your regular expression following the `~`. You'll have to use `^` and `$` to match begin and end of the attribute value yourself, e.g. `<attributeName~.>` will match all attribute values having **at least** one character, while `<attributeName~^.$>` will match all attribute values having **exactly** one character.
 
-**Example 2:**
+**Example 2 (also using `<notPresentHere!>` to force the absence of the `notPresentHere` attribute):**
 ```xml
 <stream:error>
     <not-well-formed xmlns='urn:ietf:params:xml:ns:xmpp-streams'/>
@@ -110,7 +110,7 @@ To select XML nodes on the basis of their XML attributes, but using a regular ex
 ```
 ```objc
 MLXMLNode* streamError = <the stanza above as MLXMLNode tree>;
-NSString* errorReason = [streamError findFirst:@"{urn:ietf:params:xml:ns:xmpp-streams}!text$"];
+NSString* errorReason = [streamError findFirst:@"{urn:ietf:params:xml:ns:xmpp-streams}!text<notPresentHere!>$"];
 
 MLAssert([errorReason isEqualToString:@"not-well-formed"], @"The extracted error should be 'not-well-formed'!");
 ```
