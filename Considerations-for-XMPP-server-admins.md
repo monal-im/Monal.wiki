@@ -53,7 +53,7 @@ These are settings you should consider for all servers.
 
 ## Session timeout
 - Due to its push notification design, Monal has the tendency to login or resume rather a lot.
-  Therefore, it is advised to **increase** the XEP-0198 session timeout to at least **24 hours**
+  Therefore, it is advised to **increase** the XEP-0198 session timeout to at least **24 hours** On Prosody, you should increase the `smacks_max_queue_size` to 2000 or 4000 as well, if you expect people to be in busy MUCs (groups or channels).
 
 ## Login
 - **Increase** the allowed successful **logins per timeslot**, if you have adopted a ratelimit for these
