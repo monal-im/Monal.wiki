@@ -16,32 +16,53 @@ Short overview:
 ## Usage description with examples
 
 ### Define handler method
-This will be a static class method and doesn't have to be declared in any
+This will be a static class method returning `void` or `id` and doesn't have to be declared in any
 interface to be usable. The argument number or order does not matter,
 feel free to reorder or even remove arguments you don't need.
-Arguments declared with $$-prefix are mandatory and can not be removed, though.
-Arguments with $_-prefix are optional and can be removed.
-Primitive datatypes like BOOL, int, NSINTEGER (aka $$INTEGER) etc. can not be
+Arguments declared with `$$`-prefix are mandatory and can not be removed, though.
+Arguments with `$_`-prefix are optional and can be removed.
+Primitive datatypes like `BOOL`, `int`, `NSINTEGER` (aka `$$INTEGER`) etc. can not be
 imported as optional and are always mandatory.
 
+You can use the returning variants
+
 ```
+// this will return nothing (void)
 $$class_handler(myHandlerName, $_ID(xmpp*, account), $$BOOL(success))
     // your code comes here
     // variables defined/imported: account (optional), success (mandatory)
 $$
+
+// this will be able to return any objc instance and nil
+$$returning_class_handler(myHandlerName, $_ID(xmpp*, account), $$BOOL(success))
+    // your code comes here
+    // variables defined/imported: account (optional), success (mandatory)
+    return @"Cool return value!";
+$$
+
 ```
 
 Instance handlers are instance methods instead of static methods.
 You need to specify on which instance these handlers should operate.
-The instance extraxtion statement (the second argument to $$instance_handler() can be everything that
+The instance extraction statement (the second argument to `$$instance_handler()` can be everything that
 returns an objc object. For example: `account.omemo` or `[account getInstanceToUse]` or just `account`.
 
 ```
+// this will return nothing (void)
 $$instance_handler(myHandlerName, instanceToUse, $$ID(xmpp*, account), $$BOOL(success))
     // your code comes here
     // 'self' is now the instance of the class extracted by the instanceToUse statement.
     // instead of the class instance as it would be if $$class_handler() was used instead of $$instance_handler()
     // variables defined/imported: account, success (both mandatory)
+$$
+
+// this will be able to return any objc instance and nil
+$$returning_instance_handler(myHandlerName, instanceToUse, $$ID(xmpp*, account), $$BOOL(success))
+    // your code comes here
+    // 'self' is now the instance of the class extracted by the instanceToUse statement.
+    // instead of the class instance as it would be if $$class_handler() was used instead of $$instance_handler()
+    // variables defined/imported: account, success (both mandatory)
+    return @"Even cooler return value!";
 $$
 ```
 
@@ -53,11 +74,11 @@ $call(h);
 ```
 
 ### Bind variables when creating a handler
-You can bind variables to MLHandler objects when creating them and when
+You can bind variables to `MLHandler` objects when creating them and when
 invoking them. Variables supplied on invocation overwrite variables
 supplied when creating the handler if the names are equal.
 Variables bound to the handler when creating it have to conform to the
-NSCoding protocol to make the handler serializable.
+`NSCoding` protocol to make the handler serializable.
 
 ```
 NSString* var1 = @"value";
@@ -69,13 +90,13 @@ xmpp* account = nil;
 $call(h, $ID(account), $ID(otherAccountVarWithSameValue, account))
 ```
 
-### Usable shortcuts to create MLHandler objects:
+### Usable shortcuts to create `MLHandler` objects:
   - `$newHandler(ClassName, handlerName, boundArgs...)`
   - `$newHandlerWithInvalidation(ClassName, handlerName, invalidationHandlerName, boundArgs...)`
 
 ### Using invalidation handlers
 You can add an invalidation method to a handler when creating the
-MLHandler object (after invalidating a handler you can not call or
+`MLHandler` object (after invalidating a handler you can not call or
 invalidate it again!). Invalidation handlers can be instance handlers or static handlers,
 just like with "normal" handlers:
 
@@ -108,6 +129,7 @@ The following datatypes can be bound to a handler defining them using the corres
 If the single argument binding is used, the value is bound using the same name like the var the value is coming from (in this example: name).
 * define: `$$ID(NSObject*, name)`, `$_ID(NSObject*, name)`, bind: `$ID(name)`, `$ID(name, value)`
 * define: `$$HANDLER(name)`, `$_HANDLER(name)`, bind: `$HANDLER(name)`, `$HANDLER(name, value)`
+* define: `$$PROMISE(name)`, `$_PROMISE(name)`, bind: `$PROMISE(name)`, `$PROMISE(name, value)`
 * define: `$$BOOL(name)`, bind: `$BOOL(name)`, `$BOOL(name, value)`
 * define: `$$INT(name)`, bind: `$INT(name)`, `$INT(name, value)`
 * define: `$$DOUBLE(name)`, bind: `$DOUBLE(name)`, `$DOUBLE(name, value)`
