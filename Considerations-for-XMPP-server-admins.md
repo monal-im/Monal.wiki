@@ -21,7 +21,7 @@
 * mod_mam
 * mod_muc_occupantid
 
-On small homeservers with < 100 users, consider activating the `wake_on_start` option of [mod_push_keepalive](https://docs.ejabberd.im/admin/configuration/modules/#mod_push_keepalive) to `true`. This will make sure a server restart doesn't disrupt MUC usage.
+On small homeservers with < 100 users, consider setting the `wake_on_start` option of [mod_push_keepalive](https://docs.ejabberd.im/admin/configuration/modules/#mod_push_keepalive) to `true`. This will make sure a server restart doesn't disrupt MUC usage.
 
 ## Prosody
 **Suggested modules for more secure authentication (SASL2), only available for prosody v0.13 and newer:**  
