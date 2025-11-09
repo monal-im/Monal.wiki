@@ -33,7 +33,7 @@ On small homeservers with < 100 users, consider setting the `wake_on_start` opti
 * [mod_sasl2_fast](https://modules.prosody.im/mod_sasl2_fast)
 
 **Suggested module for pushes in private groupchats if a Monal user isn't currently joined (after server restart etc.)**:
-* [mod_muc_notifications](https://modules.prosody.im/mod_muc_notifications.html)
+* [mod_muc_notifications](https://modules.prosody.im/mod_muc_notifications.html) This will make sure, server restarts don't disrupt groupchats.
 
 **Required modules:**
 * mod_smacks
