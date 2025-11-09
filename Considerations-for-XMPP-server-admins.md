@@ -66,6 +66,18 @@ These are settings you should consider for all servers.
 - **[mod_csi_batter_saver](https://modules.prosody.im/mod_csi_battery_saver.html)** on prosody
 - **[mod_client_state](https://docs.ejabberd.im/admin/configuration/modules/#mod-client-state)** on ejabberd
 
+## SRV records
+Push notifications and general networking will work better, if you publish SRV records in DNS.
+You **should** prefer TLS over StartTLS (*remember: this means setting a LOWER priority value for the `_xmpps-client` record*).
+See XEP-0368 for details regarding the `_xmpps-client` record.
+
+This is especially important in slow or unreliable (mobile) network conditions and improves the user experience and push notification reliability.  
+Example:
+```dns
+_xmpps-client._tcp.example.net. 86400 IN SRV 5 0 5223 xmpp.example.net.
+_xmpp-client._tcp.example.net. 86400 IN SRV 50 0 5222 xmpp.example.net.
+```
+
 ## Other things to consider
 - Use **valid** and **signed certs**!
 - **Make sure that your server can talk Bidirectional to Monal's pushservers (s2s): eu.prod.push.monal-im.org**
@@ -73,12 +85,6 @@ These are settings you should consider for all servers.
 - You can check if those modules are activated and usable by Monal by opening your account settings in Monal (Settings --> tap onto your account) and tapping onto the (i) icon in the server column.
   It should show all of these XEPs as supported.
 - You can check if push is correctly supported by your server by opening Settings --> Notifications in Monal.
-- **Publish SRV records** and **prefer TLS over StartTLS (lower priority value)** (XEP-0368) to reduce round trip times.
-  This is important on slow or unreliable mobile networks and improves the user experience and push notification reliability
-    ```dns
-    _xmpps-client._tcp.example.net. 86400 IN SRV 5 0 5223 xmpp.example.net.
-    _xmpp-client._tcp.example.net. 86400 IN SRV 50 0 5222 xmpp.example.net.
-    ```
 - While we still support TLS 1.2 we strongly recommend to enable **TLS 1.3** on the XMPP server.
 - Ensure that your XMPP server is reachable via IPv4 **and IPv6** and your XMPP domain has an according A and AAAA record.
 - See this issue, for common mistakes and solutions: https://github.com/monal-im/Monal/issues/696
