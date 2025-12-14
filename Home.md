@@ -28,7 +28,7 @@
 
 - Monal internals - [The XML Query Language](XML-Query-Language)
 
-- Monal internals - [The Serializable Promise Framework](promise-framework)
+- Monal internals - [The Serializable Promise Framework](The-Serializable-Promise-Framework)
 
 ## WIP
 
