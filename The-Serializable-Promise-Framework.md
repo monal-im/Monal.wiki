@@ -20,9 +20,8 @@ For instance, imagine you want to remove the avatar of a group chat in Monal, wh
 Without the promise framework, the app would have continued to show the loading screen indefinitely, requiring you to fully close and open the app.
 
 However, with the promise framework, when you switch back to the app, the loading screen disappears and correctly shows the error returned by the server.
-<video>
-    <source src="https://github.com/user-attachments/assets/085034db-02c6-45db-80be-06a6ab326074" type="video/mp4" />
-</video>
+
+https://github.com/user-attachments/assets/085034db-02c6-45db-80be-06a6ab326074.mp4
 
 The promise framework allows any such interaction, where the UI has to update in response from the server, to be handled in a general way.
 
