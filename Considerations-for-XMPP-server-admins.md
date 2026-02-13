@@ -2,16 +2,16 @@
 
 # Software versions
 <ul>
-<li><b>Ejabberd:</b> You'll need at least version 23.10 (you'll experience push and Omemo problems and other bugs for older versions).</li>
+<li><b>Ejabberd:</b> You'll need at least version 23.10 (you'll experience push and Omemo problems and other bugs on older versions).</li>
 <li><b>Prosody:</b> You'll need at least version 0.12 and your community modules must be newer than August 2022.</li>
 <li><b>Yunohost:</b> Since Yunohost 12, Metronome was removed, but Prosody can easily be installed.</li>
 <li><b><u>Other server software:</u></b> <u>We don't support these, please use one listed above!</u></li>
-<li><b>Metronome:</b> This software is abandoned or seriously understaffed. Many thing (like Omemo) won't work. <u>Avoid when possible!</u></li>
+<li><b>Metronome:</b> This software is abandoned or seriously understaffed. Many things (like Omemo) won't work. <u>Avoid when possible!</u></li>
 </ul>
 <b><u>Use backports for Debian to get recent enough versions and bugfixes!</u></b>
 
 ## eJabberd
-**Suggested server version for more secure authentication (SASL2): 24.02**
+**Suggested server version for more secure authentication (SASL2): 25.03 (or 24.12 on Debian, which includes all bugfixes needed)**
 
 **Required modules:**
 * mod_client_state
