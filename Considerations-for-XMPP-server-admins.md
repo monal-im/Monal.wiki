@@ -38,7 +38,7 @@ On small homeservers with < 100 users, consider setting the `wake_on_start` opti
 **Required modules:**
 * mod_smacks
 * mod_mam
-* mod_csi_battery_saver (or mod_csi_simple, which performs slightly worse)
+* mod_csi_battery_saver (don't use mod_csi_simple, it is completely broken!)
 * mod_cloud_notify
 * mod_bookmarks
 
