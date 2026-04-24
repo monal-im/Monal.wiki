@@ -38,7 +38,7 @@ On small homeservers with < 100 users, consider setting the `wake_on_start` opti
 **Required modules:**
 * mod_smacks
 * mod_mam
-* mod_csi_battery_saver (don't use mod_csi_simple, it is completely broken!)
+* mod_csi_battery_saver (**don't use mod_csi_simple, it is completely broken, see [issue 1986](https://issues.prosody.im/1986)!**)
 * mod_cloud_notify
 * mod_bookmarks
 
@@ -63,7 +63,7 @@ These are settings you should consider for all servers.
 
 ## CSI
 - Make sure you have CSI (Client State Indication) enabled, this will greatly reduce your battery consumption by delaying messages not needed while the app is not in foreground (like typing notifications).
-- **[mod_csi_batter_saver](https://modules.prosody.im/mod_csi_battery_saver.html)** on prosody
+- **[mod_csi_batter_saver](https://modules.prosody.im/mod_csi_battery_saver.html)** on prosody (**don't use mod_csi_simple, it is completely broken, see [issue 1986](https://issues.prosody.im/1986)!**)
 - **[mod_client_state](https://docs.ejabberd.im/admin/configuration/modules/#mod-client-state)** on ejabberd
 
 ## SRV records
