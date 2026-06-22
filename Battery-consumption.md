@@ -2,8 +2,8 @@
 
 Normally, Apple freezes apps so that the can't run if they are in the background and not woken up by some special event (see below).
 That makes it possible to *very roughly* estimate the battery consumption of an app by measuring the time the app is not frozen.
-This does not come without some caveats. The biggest one is, that an app that's not frozen, but doing nothing (e.g. being idle) consumes virtually no power. Whereas an app doing heavy calculations consumes much more power.
-Using CPU utilization to estimate the battery consumption (like Android does) would improve the situation significantly. 
+This does not come without some caveats. The biggest one is, that an app that's not frozen, but doing nothing (e.g. being idle) consumes virtually no power in reality. Whereas an app doing heavy calculations consumes much more power.
+Apple estimates the same battery consumption for both. Using CPU utilization to estimate the battery consumption (like Android does) would improve the situation significantly. 
 <details>
 <summary>Why do these two systems estimate the battery consumption that differently?</summary><br>
 I think this is the case because both systems started very differently.<br>
